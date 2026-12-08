@@ -1,0 +1,9 @@
+.app {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+}
+
+.app h1 {
+  margin: 0;
+}
