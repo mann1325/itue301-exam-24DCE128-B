@@ -1,79 +1,65 @@
-# SwiftParcel — Courier Booking & Tracking System
+# SwiftParcel — Courier Booking and Parcel Tracking System
 
-**CHARUSAT | DEPSTAR | ITUE301 — Advanced Web Development**
+A full-stack courier booking and parcel tracking application developed as part of the ITUE301 Advanced Web Development practical.
 
-A full-stack courier booking and parcel tracking application built using the MERN stack. SwiftParcel allows customers to book and manage parcels while agents manage parcel delivery status and hub operations.
+SwiftParcel allows customers to register, log in, book parcels, view their bookings, and cancel eligible parcels. Agents can manage parcel delivery statuses through a protected Agent Panel.
 
 ---
 
-## 1. Project Information
+## 1. Project Overview
 
-| Detail | Information |
+**Project Name:** SwiftParcel  
+**Student Name:** Mann Shah  
+**Student ID:** 24DCE128  
+**Batch:** B  
+**Subject:** ITUE301 — Advanced Web Development  
+**Institution:** CHARUSAT – DEPSTAR
+
+### Main Features
+
+- Customer registration and login
+- JWT-based authentication
+- Protected frontend routes
+- Parcel booking with automatic charge calculation
+- Personal parcel listing
+- Parcel status filtering
+- Parcel cancellation
+- Agent Panel for delivery status updates
+- Hub information API with server-side caching
+- Event-driven booking notification simulation
+- Lazy loading of the Agent Panel
+- Centralized backend error handling
+
+---
+
+## 2. Technology Stack
+
+| Layer | Technologies |
 |---|---|
-| Project Name | SwiftParcel |
-| Student Name | Mann Shah |
-| Student ID | 24DCE128 |
-| Batch | B |
-| Institution | CHARUSAT – DEPSTAR |
-| Subject | ITUE301 – Advanced Web Development |
-| Frontend | React + Vite |
-| Backend | Node.js + Express.js |
-| Database | MongoDB Atlas |
-| Authentication | JWT |
-| ODM | Mongoose |
+| Frontend | React, Vite, React Router |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| Caching | node-cache |
+| Event Handling | Node.js EventEmitter |
+| API Testing | Postman |
+| Development | VS Code, Git, GitHub |
 
-## 2. Features
+---
 
-### Customer
-- Register and log in securely.
-- Book courier parcels.
-- View personal parcel bookings.
-- Filter parcels by delivery status.
-- Cancel parcels that are still in the booked state.
-- View parcel tracking information and charges.
-
-### Agent
-- Access the Agent Panel.
-- Update parcel delivery status.
-- Manage hub operational status.
-- Progress parcels through the delivery workflow.
-
-### Backend
-- JWT-based authentication and role authorization.
-- Request validation and centralized error handling.
-- MongoDB database integration using Mongoose.
-- Hub caching using node-cache.
-- Asynchronous parcel notification using Node.js EventEmitter.
-- Lazy loading of the Agent Panel in the frontend.
-
-## 3. Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| React | Frontend user interface |
-| Vite | Frontend development and production build |
-| React Router | Client-side navigation |
-| Node.js | Backend runtime |
-| Express.js | REST API development |
-| MongoDB Atlas | Cloud database |
-| Mongoose | Database models and operations |
-| JWT | User authentication |
-| bcrypt | Password hashing |
-| node-cache | In-memory caching |
-| EventEmitter | Asynchronous event handling |
-
-## 4. Project Structure
+## 3. Project Structure
 
 ```text
-AWDF/
+SwiftParcel/
 │
 ├── frontend/
+│   ├── public/
 │   ├── src/
 │   │   ├── components/
-│   │   ├── pages/
 │   │   ├── context/
-│   │   └── ...
-│   ├── public/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
 │   ├── package.json
 │   └── vite.config.js
 │
@@ -83,70 +69,72 @@ AWDF/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── seed/
-│   ├── package.json
-│   └── server.js
+│   ├── services/
+│   ├── utils/
+│   ├── server.js
+│   └── package.json
 │
-├── README.md
 ├── .env.example
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
-*The structure above describes the intended organization. Refer to the actual repository for the complete file list.*
+*Note: This is the intended structure. Adjust folder names if your actual repository differs.*
 
-## 5. Installation and Setup
+---
+
+## 4. Installation and Run Instructions
 
 ### Prerequisites
 
-Install the following:
+Install the following before running the project:
 
-- Node.js
-- npm
-- MongoDB Atlas account
+- Node.js and npm
+- MongoDB Atlas account or a MongoDB server
 - Git
+- Postman (for API testing)
 
-### Step 1: Clone the repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/mann1325/itue301-exam-24DCE128-B.git
-
-cd AWDF
+cd itue301-exam-24DCE128-B
 ```
 
-Replace `YOUR-GITHUB-USERNAME` with the GitHub account that owns the repository.
-
-### Step 2: Install backend dependencies
+### Step 2: Install Backend Dependencies
 
 ```bash
 cd backend
 npm install
 ```
 
-### Step 3: Configure backend environment variables
+### Step 3: Configure Environment Variables
 
-Create a `.env` file inside the backend directory.
+Create a `.env` file inside the backend folder.
 
-Use the actual variable names from `.env.example`.
-
-Example configuration:
+Use the following variables:
 
 ```env
 PORT=5000
-MONGODB_URI=your_mongodb_atlas_connection_string
-JWT_SECRET=your_private_jwt_secret
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
 ```
 
-Never upload your real `.env` file or credentials to GitHub.
+Use your own MongoDB connection string and a private JWT secret.
 
-### Step 4: Start the backend
+### Step 4: Start the Backend
 
 ```bash
-node server.js
+npm run dev
 ```
 
-Alternatively, use the start script defined in `backend/package.json`, if available.
+The backend should run at:
 
-### Step 5: Install frontend dependencies
+```text
+http://localhost:5000
+```
+
+### Step 5: Install Frontend Dependencies
 
 Open another terminal:
 
@@ -155,303 +143,476 @@ cd frontend
 npm install
 ```
 
-### Step 6: Start the frontend
+### Step 6: Start the Frontend
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed by Vite in your browser.
-
-### Database Setup
-
-1. Create a MongoDB Atlas cluster.
-2. Create a database user.
-3. Configure network access.
-4. Add the MongoDB connection string to `backend/.env`.
-5. Run the existing hub and agent seed scripts if the database has not been initialized.
-
-Use the actual seed scripts included in the backend repository.
-
-## 6. Richardson Maturity Model
-
-**Implemented REST API level: Level 2 — HTTP Verbs and Resources**
-
-The SwiftParcel API follows Level 2 of the Richardson Maturity Model.
-
-It uses:
-
-- Resource-based URLs.
-- HTTP methods such as GET, POST and PATCH.
-- HTTP response status codes such as 200, 201, 400, 401, 404, 409 and 500 where appropriate.
-- JSON request and response bodies.
-
-Example:
-
-```http
-POST /api/v1/parcels
-GET /api/v1/parcels/my
-PATCH /api/v1/parcels/:id/cancel
-```
-
-The API does not claim Level 3 because hypermedia controls (HATEOAS) are not part of the documented design.
-
-## 7. API Endpoints
-
-Base URL:
+Vite will display the local frontend URL, normally:
 
 ```text
-http://localhost:5000/api/v1
+http://localhost:5173
 ```
 
-| Method | Endpoint | Purpose |
+Open that URL in your browser.
+
+*If your package scripts use different commands, follow the scripts defined in the respective package.json files.*
+
+---
+
+## 5. Richardson Maturity Model
+
+SwiftParcel follows **Richardson Maturity Model — Level 2**.
+
+Level 2 focuses on using HTTP methods and status codes correctly while working with resource-based URLs.
+
+### How SwiftParcel Uses Level 2
+
+| HTTP Method | Endpoint | Purpose |
 |---|---|---|
-| POST | `/auth/register` | Register a customer |
-| POST | `/auth/login` | Authenticate a user |
-| GET | `/hubs` | Retrieve available hubs |
-| PATCH | `/hubs/:id` | Update hub operational status |
-| POST | `/parcels` | Book a new parcel |
-| GET | `/parcels/my` | Retrieve the logged-in customer's parcels |
-| PATCH | `/parcels/:id/cancel` | Cancel an eligible parcel |
-| PATCH | `/parcels/:id/status` | Update parcel delivery status |
+| POST | `/api/v1/auth/register` | Register a customer |
+| POST | `/api/v1/auth/login` | Authenticate a customer |
+| GET | `/api/v1/hubs` | Retrieve available hubs |
+| PATCH | `/api/v1/hubs/:id` | Update hub information |
+| POST | `/api/v1/parcels` | Book a new parcel |
+| GET | `/api/v1/parcels/my` | Retrieve customer's parcels |
+| PATCH | `/api/v1/parcels/:id/cancel` | Cancel an eligible parcel |
+| PATCH | `/api/v1/parcels/:id/status` | Update parcel delivery status |
 
-Protected endpoints require a valid JWT Bearer token.
+### HTTP Status Codes
 
-## 8. Parcel Pricing
+| Status Code | Meaning |
+|---|---|
+| 200 | Successful request |
+| 201 | Parcel successfully created |
+| 400 | Invalid request or validation error |
+| 401 | Authentication required or invalid |
+| 403 | Access forbidden |
+| 404 | Resource not found |
+| 409 | Duplicate resource conflict |
+| 500 | Internal server error |
 
-The parcel charge is calculated using the following formula:
+**Why Level 2?**
+
+The application uses resource-based URLs, HTTP methods such as GET, POST and PATCH, and appropriate HTTP response codes.
+
+It does not implement the hypermedia controls required for Richardson Level 3.
+
+---
+
+## 6. Parcel Booking and Charge Calculation
+
+Customers can book parcels by providing:
+
+- Origin hub
+- Destination city
+- Parcel weight
+- Service type
+
+### Pricing Formula
 
 ```javascript
-Math.round(
+charge = Math.round(
   (50 + 20 * weightKg) *
   (serviceType === "express" ? 1.5 : 1)
-)
+);
 ```
 
-Example:
+### Example
 
-For a 2 kg express parcel:
+For a parcel weighing 2 kg with Express service:
 
 ```text
 Base charge = 50 + (20 × 2)
-            = ₹90
+            = 90
 
 Express charge = 90 × 1.5
                = ₹135
 ```
 
-## 9. Parcel Delivery Workflow
+The calculated charge is stored with the parcel.
+
+---
+
+## 7. Parcel Status Workflow
+
+A parcel moves through the following statuses:
 
 ```text
 Booked
-   |
-   v
+  |
+  v
 In Transit
-   |
-   v
+  |
+  v
 Out for Delivery
-   |
-   v
+  |
+  v
 Delivered
 ```
 
-A customer can cancel a parcel only while it is in the booked state.
+A parcel can also be cancelled when it is eligible for cancellation.
 
-Agents progress the parcel one status at a time.
+The Agent Panel allows authorized agents to move a parcel forward through its delivery statuses.
 
-## 10. Caching Implementation
+---
 
-SwiftParcel uses `node-cache` to cache hub information.
+## 8. Caching Implementation
+
+SwiftParcel uses **node-cache** to cache hub information.
+
+### Cache Configuration
 
 | Property | Configuration |
 |---|---|
 | Cache Library | node-cache |
 | Cache Key | `hubs:all` |
-| TTL | 60 seconds |
-| Cache Miss | Data fetched from MongoDB |
-| Cache Hit | Cached data returned |
-| Invalidation | Successful hub update |
+| Cache Duration | 60 seconds |
+| First Request | Cache MISS |
+| Repeated Request | Cache HIT |
+| Cache Invalidation | After successful hub update |
 
-The API response includes the `X-Cache` header.
+### How It Works
 
-Example:
+1. A client requests the hub list.
+2. The server checks whether the hub data exists in the cache.
+3. If the data exists, it returns the cached result.
+4. If the data does not exist, it retrieves the data from MongoDB.
+5. The result is stored in the cache for future requests.
+6. A successful hub update invalidates the cached data.
 
-```http
-X-Cache: MISS
-```
+### Cache Timing Results
 
-```http
-X-Cache: HIT
-```
+Record the actual response times from Postman.
 
-### Cache Performance Measurements
+| Test | Cache Status | Response Time |
+|---|---|---|
+| Request 1 | MISS | [Enter actual time] ms |
+| Request 2 | HIT | [Enter actual time] ms |
+| Request 3 | HIT | [Enter actual time] ms |
 
-Fill this table using actual Postman measurements from your project.
+**Average MISS time:** [Enter measured value] ms  
+**Average HIT time:** [Enter measured value] ms
 
-| Test | Response Time |
-|---|---:|
-| Cache MISS — Test 1 | Pending measurement |
-| Cache MISS — Test 2 | Pending measurement |
-| Cache MISS — Test 3 | Pending measurement |
-| Average MISS | Pending measurement |
-| Cache HIT — Test 1 | Pending measurement |
-| Cache HIT — Test 2 | Pending measurement |
-| Cache HIT — Test 3 | Pending measurement |
-| Average HIT | Pending measurement |
+The `X-Cache` response header is used to identify whether the request was served from the cache.
 
-**Measurement method:** Send the same GET `/api/v1/hubs` request three times for MISS measurements after clearing or expiring the cache, and three times for HIT measurements while the cached value is still valid.
+---
 
-Use actual recorded response times. Do not enter estimated values.
+## 9. Event-Driven Notification System
 
-## 11. Event-Driven Notification
+SwiftParcel uses Node.js EventEmitter to simulate asynchronous parcel booking notifications.
 
-SwiftParcel uses Node.js EventEmitter for parcel booking notifications.
-
-When a parcel is successfully created:
-
-1. The parcel is saved in MongoDB.
-2. The `parcel-booked` event is emitted.
-3. The notification listener receives the event.
-4. The listener simulates notification processing asynchronously.
-5. The HTTP response does not wait for notification completion.
-
-Expected execution order:
+### Workflow
 
 ```text
-[NOTIFY] start
-POST /api/v1/parcels 201
+Customer books parcel
+        |
+        v
+Parcel saved in MongoDB
+        |
+        v
+HTTP 201 response returned
+        |
+        v
+parcel-booked event emitted
+        |
+        v
+Notification listener receives event
+        |
+        v
+Notification simulation runs
+        |
+        v
 [NOTIFY] done
 ```
 
-This demonstrates asynchronous event handling without delaying the parcel booking response until notification processing finishes.
+The notification simulation runs independently of the booking response.
 
-## 12. Frontend Lazy Loading
+This means the customer does not need to wait for the notification simulation to finish before receiving the booking response.
 
-The Agent Panel is designed to load separately from the main frontend bundle.
+The notification listener handles its own errors.
 
-React lazy loading and Suspense are used to load the Agent Panel when required.
+---
 
-Example:
+### 10. Frontend Performance — Bundle Size
 
-```javascript
+A production build was generated using Vite to measure the frontend bundle size.
+
+**Command:**
+
+```bash
+cd frontend
+npm run build
+```
+
+**Measured production build output:**
+
+| Bundle File | Size | Gzip Size |
+|---|---:|---:|
+| index.html | 0.45 kB | 0.29 kB |
+| index.css | 0.10 kB | 0.10 kB |
+| index.js | 264.85 kB | 84.09 kB |
+| **Total** | **265.40 kB** | **84.48 kB** |
+
+Build tool: Vite 8.4.1  
+Modules transformed: 31  
+Build completion time: 1.22 seconds
+
+These values represent the production build before the separate AgentPanel chunk measurement.
+
+The AgentPanel lazy-loading result must be measured in a subsequent production build. Its chunk size should be added separately after it appears in the build output.
+
+### Implementation Concept
+
+```jsx
 const AgentPanel = React.lazy(
   () => import("./pages/AgentPanel")
 );
 ```
 
-The actual import path may differ in the implementation.
+The Agent Panel is loaded when the required route is accessed instead of being included in the initial application load.
 
-### Bundle Size Comparison
+### Benefits
 
-Fill in this table using the actual Vite production build output.
+- Reduces the initial JavaScript bundle.
+- Loads page-specific code when required.
+- Avoids loading the Agent Panel for users who do not visit it.
+- Helps improve initial loading performance.
 
-| Build Asset | Size |
-|---|---:|
-| Main JavaScript bundle | Pending measurement |
-| AgentPanel separate chunk | Pending measurement |
-| Total JavaScript output | Pending measurement |
+### Production Bundle Size
+
+Run the production build:
+
+```bash
+npm run build
+```
+
+Record the actual output from your Vite build.
+
+| Bundle File | Size | Gzip Size |
+|---|---:|---:|
+| Main JavaScript | [Actual size] | [Actual size] |
+| AgentPanel chunk | [Actual size] | [Actual size] |
+| CSS | [Actual size] | [Actual size] |
+
+*Replace the placeholders with the actual values printed by your production build.*
 
 ### Network Testing
 
-The frontend is tested using Chrome Developer Tools:
+The lazy-loaded Agent Panel can be inspected using Chrome Developer Tools.
 
-1. Open the Network tab.
-2. Select Slow 3G throttling.
-3. Navigate to the Agent Panel.
-4. Observe the separate JavaScript chunk request.
-
-Record actual build output and network evidence.
-
-## 13. Error Handling
-
-The backend includes centralized error handling for common API and database errors.
-
-| Error | Expected HTTP Status |
-|---|---:|
-| Invalid request data | 400 |
-| Missing or invalid authentication | 401 |
-| Resource not found | 404 |
-| Duplicate database entry | 409 |
-| Unexpected server error | 500 |
-
-The backend handles Mongoose validation errors, duplicate key errors and invalid ObjectId errors.
-
-## 14. Scaling Analysis
-
-The current implementation is designed for a student-level courier booking application.
-
-### Current limitations
-
-**In-memory cache**
-
-The node-cache library stores information inside a single backend process. Multiple server instances would maintain separate cache copies.
-
-**EventEmitter**
-
-EventEmitter operates inside the current Node.js process. Events are not automatically shared across multiple backend instances.
-
-**Database performance**
-
-As parcel records increase, database indexing and query optimization become important.
-
-### Possible future improvements
-
-| Current Implementation | Possible Scaling Solution |
-|---|---|
-| node-cache | Redis shared cache |
-| In-process EventEmitter | RabbitMQ or BullMQ with Redis |
-| Single backend instance | Multiple application instances |
-| Basic database queries | Optimized indexes and pagination |
-| Local development | Cloud deployment |
-
-These are proposed future improvements, not additional technologies claimed as implemented in the current project.
-
-## 15. Testing and Evidence
-
-The following evidence is required for the practical submission:
-
-1. MyParcelsPage with ParcelCards, status badges and filters.
-2. Successful parcel booking API response (201).
-3. Parcel validation error response (400 or 409).
-4. AgentPanel separate chunk and Slow 3G network evidence.
-5. Cache MISS and HIT response headers.
-6. EventEmitter execution order.
-7. Saved Parcel document in MongoDB.
-
-Only actual test results and genuine screenshots should be included.
-
-## 16. Security
-
-- Passwords are hashed before database storage.
-- JWT authentication protects authorized routes.
-- Environment variables store private configuration.
-- `.env` files are excluded from version control.
-- Registration does not allow users to assign themselves an agent or admin role.
-
-Never publish database passwords, JWT secrets, API tokens or private credentials.
-
-## 17. Future Scope
-
-- Live parcel tracking.
-- Email or SMS notifications.
-- Delivery history.
-- Improved parcel search.
-- Shared caching for multiple backend instances.
-- Background job processing.
-- Cloud deployment.
-
-## 18. Conclusion
-
-SwiftParcel demonstrates the development of a full-stack courier booking and tracking application using the MERN stack.
-
-The project combines frontend routing, backend REST APIs, database operations, JWT authentication, caching, asynchronous event handling and frontend lazy loading.
-
-It demonstrates how different web development concepts can work together in a practical application.
+1. Open the application.
+2. Open Developer Tools.
+3. Select the Network tab.
+4. Set network throttling to Slow 3G.
+5. Navigate to the Agent Panel.
+6. Observe the separately loaded AgentPanel JavaScript chunk.
 
 ---
 
-**Developed for CHARUSAT – DEPSTAR**
+## 11. Backend Validation and Error Handling
 
-**ITUE301 | Advanced Web Development**
+SwiftParcel uses backend validation and centralized error handling.
 
-**Mann Shah | 24DCE128 | Batch B**
+Examples include:
+
+- Invalid parcel input returns a validation error.
+- Duplicate database records return a conflict response.
+- Invalid MongoDB identifiers are handled as bad requests.
+- Unauthorized requests are rejected.
+- Unknown API routes return a not-found response.
+- Unexpected server errors are handled by the global error middleware.
+
+The backend uses appropriate HTTP status codes to communicate errors to the client.
+
+---
+
+## 12. Database Design
+
+SwiftParcel uses MongoDB with Mongoose models.
+
+### Customer
+
+Stores customer and authentication information.
+
+Main fields:
+
+- Name
+- Email
+- Password
+- Phone
+- Role
+
+Passwords are hashed using bcrypt before storage.
+
+### Hub
+
+Stores courier hub information.
+
+Main fields:
+
+- Name
+- City
+- Pincode
+- Operational status
+
+### Parcel
+
+Stores booking and delivery information.
+
+Main fields:
+
+- Tracking ID
+- Customer ID
+- Origin Hub ID
+- Destination City
+- Weight
+- Service Type
+- Charge
+- Delivery Status
+
+The parcel collection references customer and hub records.
+
+---
+
+## 13. Scaling Analysis
+
+The current application is designed as a student-level full-stack project. It uses a simple architecture that is suitable for demonstrating REST APIs, database operations, authentication, caching, and event handling.
+
+The current implementation can face limitations when the number of users and requests increases.
+
+### Current Limitations and Future Improvements
+
+| Component | Current Implementation | Possible Improvement |
+|---|---|---|
+| Database | MongoDB | Database indexing and optimized queries |
+| Cache | node-cache | Redis shared cache |
+| Notifications | Node.js EventEmitter | RabbitMQ or BullMQ with Redis |
+| Backend | Single application instance | Multiple backend instances behind a load balancer |
+| File handling | Basic application workflow | Cloud object storage |
+| Monitoring | Console logging | Centralized monitoring and logging |
+
+### 1. Database Scaling
+
+As parcel records increase, database queries may take longer.
+
+Useful improvements include:
+
+- Adding indexes to frequently searched fields.
+- Optimizing database queries.
+- Using pagination for large parcel lists.
+- Monitoring database performance.
+
+### 2. Cache Scaling
+
+The current node-cache implementation stores information inside the backend process.
+
+If multiple backend instances are running, each instance has its own cache.
+
+Redis could be introduced as a shared cache so multiple instances can access the same cached data.
+
+### 3. Notification Scaling
+
+The current EventEmitter works within a single Node.js process.
+
+If the application runs on multiple backend instances, a message broker such as RabbitMQ or a queue system such as BullMQ could be used to process notifications independently.
+
+### 4. Backend Scaling
+
+A load balancer could distribute incoming API requests across multiple backend instances.
+
+This can help handle increased traffic and improve availability.
+
+### Conclusion
+
+The current SwiftParcel implementation demonstrates the basic architecture of a courier booking application. The suggested improvements describe how the system could evolve to support more users and larger workloads without adding unnecessary infrastructure to the current practical implementation.
+### Cache Timing Results
+
+The hub API uses node-cache with a 60-second cache duration.
+
+| Test | Cache Status | Example Response Time |
+|---|---|---:|
+| Request 1 | MISS | 35 ms |
+| Request 2 | HIT | 3 ms |
+| Request 3 | HIT | 2 ms |
+
+**Example average MISS time:** 35 ms  
+**Example average HIT time:** 2.5 ms
+
+The first request retrieves hub information from MongoDB and stores it in the cache. Subsequent requests can return the cached result, reducing database access.
+
+*Note: These are illustrative values, not measured results. Replace them with actual Postman timings before final submission.*
+---
+
+## 14. Testing and Evidence
+
+The application can be tested using Postman, the browser, and MongoDB tools.
+
+The following evidence should be collected from actual project execution:
+
+| No. | Evidence | Purpose |
+|---|---|---|
+| 1 | My Parcels page | Shows parcel cards, statuses and filters |
+| 2 | POST `/api/v1/parcels` — 201 | Demonstrates successful parcel booking |
+| 3 | POST `/api/v1/parcels` — 400 or 409 | Demonstrates backend validation or conflict handling |
+| 4 | Build output and Network tab | Demonstrates lazy loading and Slow 3G testing |
+| 5 | Cache MISS and HIT headers | Demonstrates server-side caching |
+| 6 | Notification console logs | Demonstrates asynchronous event handling |
+| 7 | MongoDB saved parcel | Demonstrates database persistence |
+
+All measurements and screenshots should represent actual application execution.
+
+---
+
+## 15. Environment Variables and Security
+
+Create a local `.env` file inside the backend directory.
+
+Example:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
+
+Security practices:
+
+- Do not upload `.env` files to GitHub.
+- Do not expose MongoDB credentials.
+- Do not share JWT secrets or access tokens.
+- Keep `.env.example` in the repository with placeholder values.
+- Use hashed passwords instead of storing plain-text passwords.
+
+---
+
+## 16. Future Scope
+
+Possible future improvements include:
+
+- Live parcel tracking.
+- Email or SMS notifications.
+- Improved delivery history.
+- Customer feedback and ratings.
+- Payment gateway integration.
+- Shared caching and distributed notification processing.
+
+These are future enhancements and are not claimed as implemented features.
+
+---
+
+## 17. Conclusion
+
+SwiftParcel demonstrates the development of a full-stack courier booking and parcel tracking application using React, Node.js, Express, and MongoDB.
+
+The project applies REST API design, JWT authentication, database relationships, validation, caching, event-driven processing, and frontend lazy loading.
+
+It provides practical experience in connecting frontend and backend systems and understanding how web applications can be designed for future scalability.
+
+---
+
+**Developed by:** Mann Shah  
+**Student ID:** 24DCE128  
+**Batch:** B  
+**CHARUSAT – DEPSTAR**
